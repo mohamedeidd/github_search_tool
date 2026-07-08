@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A&amp;M — Discover Open Source Repositories</title>
+  <meta name="description"
+    content="A&M is a premium GitHub repository search tool. Discover verified open-source projects with a sleek, modern interface." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body>
+  <!-- Ambient background glow -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- ====== HEADER ====== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="" class="header-link" id="back-link">
+          <i data-lucide="arrow-left"></i>
+          <span>Back</span>
+        </a>
+      </div>
+      <a href="/" class="logo" id="logo-link">
+        <div class="logo-icon">
+          <i data-lucide="telescope"></i>
+        </div>
+        A&amp;M
+      </a>
+      <div class="header-right">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="header-link" id="github-link">
+          <i data-lucide="github"></i>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== MAIN ====== -->
+  <main class="main">
+
+    <!-- Hero / Search Area -->
+    <section class="hero" id="hero-section">
+      <div class="hero-badge">
+        <i data-lucide="sparkles"></i>
+        Open Source Discovery
+      </div>
+      <h1>Find <span class="gradient-text">incredible</span><br />open source projects</h1>
+      <p class="hero-subtitle">
+        Search through millions of GitHub repositories filtered by verified open source licenses. Discover your next
+        favorite project.
+      </p>
+
+      <!-- Search Box -->
+      <div class="search-container">
+        <form id="search-form" class="search-box" autocomplete="off">
+          <div class="search-icon-wrapper" aria-hidden="true">
+            <i data-lucide="search"></i>
+          </div>
+          <input type="text" id="search-input" class="search-input"
+            placeholder="Search repositories... (e.g., machine learning, react hooks)"
+            aria-label="Search GitHub repositories" required />
+          <button type="submit" class="search-btn" id="search-btn">
+            <span id="btn-label">Search</span>
+            <span id="btn-icon"><i data-lucide="arrow-right"></i></span>
+            <span id="btn-spinner" class="spinner" style="display: none;"></span>
+          </button>
+        </form>
+
+        <!-- Controls: Max Results Slider -->
+        <div class="controls-row">
+          <div class="slider-group">
+            <label for="max-results-slider" class="slider-label">Max Results</label>
+            <div class="slider-track">
+              <input type="range" id="max-results-slider" class="slider-input" min="1" max="30" value="10" />
+            </div>
+            <span class="slider-value" id="slider-value-display">10</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Error Banner (hidden by default) -->
+      <div id="error-banner" class="error-banner" style="display: none;" role="alert">
+        <i data-lucide="alert-circle"></i>
+        <div class="error-banner-content">
+          <div class="error-banner-title" id="error-title">Something went wrong</div>
+          <div class="error-banner-message" id="error-message">Please try again later.</div>
+        </div>
+        <button class="error-close-btn" id="error-close-btn" aria-label="Dismiss error">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results-section" style="display: none;">
+      <div class="results-header">
+        <h2 id="results-title">Results</h2>
+        <div class="results-meta">
+          <span class="results-count" id="results-count">0</span>
+          <span class="dot"></span>
+          <span id="results-filter-label">Verified OSI Licensed</span>
+        </div>
+      </div>
+      <div class="results-grid" id="results-grid"></div>
+    </section>
+
+    <!-- Loading Skeleton (hidden by default) -->
+    <section id="loading-section" class="results-section" style="display: none;">
+      <div class="results-header">
+        <h2>Searching repositories…</h2>
+      </div>
+      <div class="skeleton-grid" id="skeleton-grid"></div>
+    </section>
+
+    <!-- Empty State (shown initially) -->
+    <section id="empty-state" class="empty-state">
+      <div class="empty-state-icon">
+        <i data-lucide="folder-search"></i>
+      </div>
+      <h3>No searches yet</h3>
+      <p>Type a query above and hit search to discover verified open-source repositories on GitHub.</p>
+    </section>
+
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="page-footer">
+    <p>Built with ❤️ by <a href="#">A&amp;M</a> · Powered by the GitHub API</p>
+  </footer>
+
+  <!-- App Script -->
+  <script src="/static/app.js"></script>
+</body>
+
+</html>
