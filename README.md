@@ -1,6 +1,6 @@
 # 🔍 A&M - Modern GitHub Search Tool
 
-A&M هو تطبيق ويب عصري، بسيط، وسريع للغاية يتيح للمستخدمين البحث عن مستودعات GitHub (Repositories) مع إمكانية تحديد عدد النتائج المطلوبة. يعتمد التطبيق على واجهة برمجية (API) قوية مبنية بـ Flask في الخلفية، وواجهة مستخدم بتصميم راقٍ وبسيط باستخدام تقنيات الويب الأساسية (HTML5 / CSS3 / JavaScript).
+A&M is a sleek, modern, and lightning-fast web application that allows users to search for GitHub repositories with customizable results. The application relies on a high-performance Flask API backend and a clean, minimalist frontend built using core web technologies (HTML5 / CSS3 / JavaScript).
 
 ![HTML5](https://shields.io)
 ![CSS3](https://shields.io)
@@ -10,79 +10,79 @@ A&M هو تطبيق ويب عصري، بسيط، وسريع للغاية يتي�
 
 ---
 
-## ✨ المميزات (Features)
+## ✨ Features
 
-- **واجهة مستخدم عصرية (UI/UX):** تصميم مظلم (Dark Mode) مريح للعين، مستوحى من لوحات التحكم الاحترافية والحديثة.
-- **تخصيص عمق البحث:** إمكانية تعديل الحد الأقصى لعدد النتائج مباشرة من واجهة المستخدم.
-- **ربط مباشر ولحظي:** اتصال آمن ومباشر مع واجهة GitHub البرمجية الرسمية باستخدام مكتبة `PyGithub`.
-- **معالجة قوية للأخطاء:** فحص دقيق لبيانات الـ JSON المرسلة وتوافقية كاملة بين المكتبات لتجنب التوقف المفاجئ.
+- **Modern UI/UX:** Eye-comfort Dark Mode user interface, inspired by professional and modern dashboards.
+- **Customizable Search Depth:** Easily adjust the maximum number of results directly from the user interface.
+- **Real-time Integration:** Secure and direct communication with the official GitHub API using the `PyGithub` library.
+- **Robust Error Handling:** Strict validation of incoming JSON data and complete cross-library compatibility to prevent unexpected crashes.
 
 ---
 
-## 🛠️ هيكل المشروع (Project Structure)
+## 🛠️ Project Structure
 
 ```text
 ├── backend/
-│   ├── github_tool.py      # ملف المنطق البرمجي والاتصال بـ GitHub API
-│   ├── app.py              # خادم Flask ومسارات الـ REST API
-│   ├── .env                # ملفات البيئة (تحتوي على مفتاح التوثيق لـ GitHub)
-│   └── requirements.txt    # الاعتماديات الخاصة بـ Python
+│   ├── github_tool.py      # Core logic and GitHub API communication
+│   ├── app.py              # Flask server and REST API endpoints
+│   ├── .env                # Environment files (contains your GitHub Token)
+│   └── requirements.txt    # Python project dependencies
 │
 └── frontend/
-    ├── index.html          # الهيكل الأساسي وتنسيق واجهة التطبيق
-    ├── style.css           # التصميم العصري البسيط للتطبيق
-    └── app.js              # معالجة طلبات الـ Fetch وتحديث عناصر الصفحة ديناميكيًا
+    ├── index.html          # Main interface structure and layout
+    ├── style.css           # Premium minimalist styling
+    └── app.js              # Fetch requests handling and dynamic DOM updates
 ```
 
 ---
 
-## 🚀 بدء التشغيل (Getting Started)
+## 🚀 Getting Started
 
-### 1. إعداد الخلفية (Backend Setup - Flask)
+### 1. Backend Setup (Flask)
 
-توجه إلى مجلد الخلفية وتأكد من أنك تستخدم بيئة **Python 3.9**.
+Navigate to the backend directory and ensure you are using a **Python 3.9** environment.
 
 ```bash
-# استنساخ المستودع
+# Clone the repository
 git clone https://github.com
 cd A-M/backend
 
-# تفعيل بيئة الأناكوندا الخاصة بك
+# Activate your Anaconda environment
 conda activate tf-gpu
 
-# تثبيت الحزم المطلوبة (مع تثبيت إصدار متوافق من Werkzeug)
+# Install required packages (with a compatible Werkzeug version lock)
 conda install -c conda-forge pygithub flask "werkzeug<3.0.0" python-dotenv
-# أو باستخدام pip: pip install pygithub flask "werkzeug<3.0.0" python-dotenv
+# Or using pip: pip install pygithub flask "werkzeug<3.0.0" python-dotenv
 ```
 
-قم بإنشاء ملف باسم `.env` داخل المجلد الرئيسي لـ `backend/` وأضف فيه رمز الوصول الخاص بك:
+Create a file named `.env` inside the `backend/` root directory and add your personal access token:
 ```env
 GITHUB_TOKEN=your_github_personal_access_token_here
 ```
 
-قم بتشغيل خادم Flask المحلي:
+Start your local Flask development server:
 ```bash
 python app.py
 ```
-*الخلفية تعمل الآن على الرابط المحلي: `http://127.0.0.1:5000`*
+*The backend is now serving live at: `http://127.0.0.1:5000`*
 
-### 2. إعداد الواجهة الأمامية (Frontend Setup - HTML/CSS/JS)
+### 2. Frontend Setup (HTML/CSS/JS)
 
-بما أن الواجهة مبنية بتقنيات الويب الأساسية، فلا تحتاج إلى أي خطوات تثبيت أو بناء (Compilation).
+Since the frontend is built using standard web technologies, no installation or compilation step is needed.
 
-1. انتقل إلى مجلد `frontend/`.
-2. افتح ملف `index.html` مباشرة في أي متصفح إنترنت (أو استخدم إضافة مثل **Live Server** في متصفح VS Code).
+1. Navigate to the `frontend/` directory.
+2. Open `index.html` directly in any web browser (or use an extension like VS Code's **Live Server**).
 
 ---
 
-## 🔌 توثيق الواجهة البرمجية (API Documentation)
+## 🔌 API Documentation
 
-### البحث في مستودعات GitHub
-* **الرابط (Endpoint):** `/github_search`
-* **الطريقة (Method):** `POST`
-* **نوع المحتوى (Content-Type):** `application/json`
+### Search GitHub Repositories
+* **Endpoint:** `/github_search`
+* **Method:** `POST`
+* **Content-Type:** `application/json`
 
-**مثال على البيانات المرسلة (Request Body):**
+**Request Body Example:**
 ```json
 {
   "search_query": "machine learning",
@@ -90,7 +90,7 @@ python app.py
 }
 ```
 
-**مثال على الاستجابة الناجحة (Success Response - 200 OK):**
+**Success Response Example (200 OK):**
 ```json
 [
   {
@@ -106,16 +106,13 @@ python app.py
 
 ---
 
-## 🤝 المساهمة (Contributing)
+## 🤝 Contributing
 
-نرحب دائمًا بمساهماتكم لتطوير التطبيق!
-1. قم بعمل Fork للمشروع.
-2. أنشئ فرعًا جديدًا لميزتك (`git checkout -b feature/AmazingFeature`).
-3. احفظ التغييرات (`git commit -m 'Add some AmazingFeature'`).
-4. ارفع الفرع الخاص بك (`git push origin feature/AmazingFeature`).
-5. افتح طلب سحب (Pull Request).
+Contributions are always welcome to help improve the application!
+1. Fork the Project.
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`).
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`).
+4. Push to the Branch (`git push origin feature/AmazingFeature`).
+5. Open a Pull Request.
 
----
 
-## 📝 الترخيص (License)
-هذا المشروع مرخص بموجب رخصة MIT. لمزيد من التفاصيل راجع ملف `LICENSE`.
