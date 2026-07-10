@@ -1,14 +1,20 @@
 from flask import Flask, jsonify, request, send_from_directory, Response
 from github_tool import *
 import os
-
+from flask_cors import CORS
 # Serve frontend files from the 'frontend' directory (same origin)
 frontend_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'frontend')
-app = Flask(__name__, static_folder=frontend_dir, static_url_path='/static')
+app = Flask(__name__)
+CORS(app)
 
 @app.route('/')
-def serve_frontend():
-    return send_from_directory(frontend_dir, 'index.html')
+def stat():
+    return jsonify (
+        {
+            "status" : "success"
+        }
+    )
+    # return send_from_directory(frontend_dir, 'index.html')
 
 @app.route('/github_search', methods=['POST'])
 def search():
